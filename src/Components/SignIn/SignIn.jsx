@@ -1,24 +1,23 @@
 import { Link } from "react-router";
 import {
   GoogleAuthProvider,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
 } from "firebase/auth";
 
 import { toast } from "react-toastify";
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import MyContainar from "../../Layouts/MyContainar";
 import { auth } from "../../Firebase/Firebase.config";
 import { AuthContext } from "../../Contex/AuthContex";
 
 const Signin = () => {
-  const {user, setUser} = useContext(AuthContext);
-  
+  const { user, setUser } = useContext(AuthContext);
+  const emailRef = useRef(null);
   const [show, setShow] = useState(false);
-
- 
 
   const handleSignIn = (e) => {
     e.preventDefault();
@@ -27,33 +26,33 @@ const Signin = () => {
 
     signInWithEmailAndPassword(auth, email, password)
       .then((res) => {
-
-        // if (!res.user.emailVerified) {
-        //   toast.error("Please Verifide The Email !!")
-        //   return;
-        // }
-
-
         toast.success("LogIn Succesfully!");
-
         setUser(res.user);
       })
       .catch((err) => toast.error(err.message));
   };
 
-
   const googleProvider = new GoogleAuthProvider();
   const handleGoogleLogin = () => {
     signInWithPopup(auth, googleProvider)
       .then((res) => {
-
         setUser(res.user);
         toast("Signed In");
       })
       .catch((err) => toast(err.message));
   };
 
-    const handleLogOut = () => {
+  const handleForgetPass = () => {
+    const email = emailRef.current.value;
+    if (email.length === 0) return toast.warning("Please enter your email.");
+    sendPasswordResetEmail(auth, email)
+      .then(() =>
+        toast.success("Please check your email to reset password...!")
+      )
+      .catch((err) => toast.error(err.message));
+  };
+
+  const handleLogOut = () => {
     signOut(auth)
       .then(() => {
         toast("Sign Out ...!");
@@ -61,23 +60,32 @@ const Signin = () => {
       })
       .catch((err) => toast(err.message));
   };
+
   return (
     <MyContainar className={"min-h-lvh flex items-center justify-center"}>
-      <div className="hero py-5 bg-[#4070F4] flex items-center md:flex-row flex-col-reverse min-h-[70vh] justify-center gap-4 h-full shadow-2xl rounded-xl">
-        <div className=" flex-1 h-full">
+      <div className="hero py-5 bg-[#ADDBC7] flex items-center md:flex-row flex-col-reverse min-h-[70vh] justify-center gap-4 h-full shadow-2xl rounded-xl">
+        {/* Left Side: SignIn Form */}
+        <div className="flex-1 h-full">
           <div className="p-5 w-full max-w-[350px] mx-auto bg-base-100 shadow rounded-md">
             {!user && (
-              <div>
-                <form onSubmit={handleSignIn} className=" space-y-4">
+              <div className="p-2">
+                <form onSubmit={handleSignIn} className="space-y-4">
                   <h1 className="text-center font-semibold text-2xl">
-                    Please Sing In
+                    Please Sign In
                   </h1>
+
                   <div className="w-full">
                     <label htmlFor="" className="w-full text-sm">
                       Email
                     </label>
-                    <input type="text" name="email" className="input" />
+                    <input
+                      ref={emailRef}
+                      type="text"
+                      name="email"
+                      className="input"
+                    />
                   </div>
+
                   <div className="w-full relative">
                     <label htmlFor="" className="w-full text-sm">
                       Password
@@ -88,23 +96,28 @@ const Signin = () => {
                       className="input"
                     />
                     <div
-                      className="absolute top-9 right-2 z-50 "
+                      className="absolute top-9 right-2 z-50"
                       onClick={() => setShow(!show)}
                     >
                       {show ? <FaEyeSlash /> : <FaEye />}
                     </div>
                   </div>
-                  <div className=" text-sm">
-                    <Link to="/signup">
-                      Don't have an account ?{" "}
-                      <span className="text-blue-500">Sign Up</span>
-                    </Link>
+
+                  <div className="text-sm">
+                    <button
+                      type="button"
+                      className="text-[#157759] cursor-pointer"
+                      onClick={handleForgetPass}
+                    >
+                      Forget Password?
+                    </button>
                   </div>
+
                   <div className="w-full">
                     <input
                       type="submit"
-                      value="Sing In"
-                      className="btn w-full bg-[#4070F4] text-white"
+                      value="Sign In"
+                      className="btn w-full bg-[#157759] text-white"
                     />
                   </div>
                 </form>
@@ -115,7 +128,7 @@ const Signin = () => {
 
                 <button
                   onClick={handleGoogleLogin}
-                  className="btn w-full bg-white text-black border-[#e5e5e5]"
+                  className="btn w-full text-black border-[#e5e5e5]"
                 >
                   <svg
                     aria-label="Google logo"
@@ -146,6 +159,13 @@ const Signin = () => {
                   </svg>
                   Login with Google
                 </button>
+
+                <div className="mt-4 text-sm text-center">
+                  <Link to="/signup">
+                    Don't have an account?{" "}
+                    <span className="text-[#157759]">Sign Up</span>
+                  </Link>
+                </div>
               </div>
             )}
 
@@ -154,18 +174,20 @@ const Signin = () => {
                 <div>
                   <img
                     className="border w-[50px] h-[50px] mx-auto rounded-full mb-2"
-                    src={user?.photoURL || 'https://i.ibb.co.com/sdP0yB6x/images.jpg'}
+                    src={
+                      user?.photoURL ||
+                      "https://i.ibb.co.com/sdP0yB6x/images.jpg"
+                    }
                     alt=""
                     referrerPolicy="no-referrer"
-                    
                   />
-                  <p> Email : {user.email}</p>
-                  <p>Name : {user.displayName}</p>
+                  <p className="text-[#157759]">Email: {user.email}</p>
+                  <p className="text-[#157759]">Name: {user.displayName}</p>
                 </div>
 
                 <button
                   onClick={handleLogOut}
-                  className="btn w-full bg-[#4070F4] text-white"
+                  className="btn w-full bg-[#157759] text-white"
                 >
                   LogOut
                 </button>
@@ -174,13 +196,15 @@ const Signin = () => {
           </div>
         </div>
 
-        <div className="flex-1 h-full flex flex-col text-white space-y-5 px-5">
-          <h1 className="font-bold md:text-5xl text-4xl">
-            Beautiful SignUp <br /> Form
+        {/* Right Side: Info */}
+        <div className="flex-1 h-full flex flex-col space-y-5 px-5 py-10">
+          <h1 className="font-extrabold md:text-5xl text-4xl leading-tight">
+            Welcome Back! <br /> Sign In to Your Account
           </h1>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam enim
-            perferendis non quod cum consectetur animi, natus ipsa iure. Animi.
+          <p className="text-gray-700 text-lg md:text-xl leading-relaxed">
+            Access your personalized dashboard, manage your preferences, and
+            connect with a supportive community. Sign in now to continue your
+            journey with us.
           </p>
         </div>
       </div>

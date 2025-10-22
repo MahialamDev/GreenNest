@@ -2,7 +2,7 @@ import React from "react";
 import MyContainar from "../Layouts/MyContainar";
 import UseAllPlants from "../Hooks/Plants";
 import PlantsCard from "../Components/PlantsCard/PlantsCard";
-import HeroSection from "../Components/Hero/Hero";
+import HeroSection from "../Components/Hero/HeroSection";
 import PlantsTips from "../Components/PlantsTips/PlantsTips";
 import GreenExperts from "../Components/GreenExparts/GreenExparts";
 
@@ -12,7 +12,9 @@ const Home = () => {
   return (
       <div>
           
-          <HeroSection plants={plants} />
+      <div>
+         <HeroSection plants={plants} />
+         </div>
           
           <MyContainar>
       <div className="my-5">

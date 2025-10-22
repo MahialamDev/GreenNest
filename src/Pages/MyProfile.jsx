@@ -4,16 +4,18 @@ import { signOut } from "firebase/auth";
 import { auth } from "../Firebase/Firebase.config";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router";
+import { FaSignOutAlt, FaEdit } from "react-icons/fa"; // 🆕 added icons
 
 const MyProfile = () => {
   const { user, setUser, loading } = useContext(AuthContext);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+
   const handleLogOut = () => {
     signOut(auth)
       .then(() => {
         toast.success("Logged out successfully!");
         setUser(null);
-        navigate("/signin")
+        navigate("/signin");
       })
       .catch((err) => toast.error(err.message));
   };
@@ -32,11 +34,9 @@ const MyProfile = () => {
         <h1 className="text-3xl font-extrabold text-red-600 animate-pulse">
           You must login first
         </h1>
-      </div> 
+      </div>
     );
   }
-
-
 
   return (
     <div className="max-w-md mx-auto p-6 bg-white rounded-3xl shadow-2xl mt-16 border border-gray-200">
@@ -61,7 +61,11 @@ const MyProfile = () => {
       <div className="mt-8 grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl shadow-inner">
         <div className="flex flex-col items-center">
           <span className="text-gray-700 font-semibold">Email Verified</span>
-          <span className={`mt-1 ${user.emailVerified ? "text-green-600" : "text-red-500"}`}>
+          <span
+            className={`mt-1 ${
+              user.emailVerified ? "text-green-600" : "text-red-500"
+            }`}
+          >
             {user.emailVerified ? "✅ Yes" : "❌ No"}
           </span>
         </div>
@@ -71,13 +75,19 @@ const MyProfile = () => {
         </div>
       </div>
 
-      {/* Logout Button */}
-      <div className="mt-8 flex justify-center">
+      {/* Action Buttons */}
+      <div className="mt-8 flex justify-center gap-4">
+        <button
+          className="flex items-center gap-2 bg-gradient-to-r from-indigo-400 to-purple-500 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:scale-105 transform transition duration-300"
+        >
+          <FaEdit /> Edit Profile
+        </button>
+
         <button
           onClick={handleLogOut}
-          className="bg-gradient-to-r from-green-400 to-blue-500 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:scale-105 transform transition duration-300"
+          className="flex items-center gap-2 bg-gradient-to-r from-green-400 to-blue-500 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:scale-105 transform transition duration-300"
         >
-          Log Out
+          <FaSignOutAlt /> Log Out
         </button>
       </div>
     </div>

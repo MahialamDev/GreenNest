@@ -4,7 +4,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 
-export default function HeroSection({ plants }) {
+const HeroSection =({ plants }) => {
   const slicePlants = plants.slice(0, 4);
 
   return (
@@ -47,3 +47,5 @@ export default function HeroSection({ plants }) {
     </section>
   );
 }
+
+export default HeroSection;

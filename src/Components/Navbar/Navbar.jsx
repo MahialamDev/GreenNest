@@ -12,15 +12,15 @@ const Navbar = () => {
 
   const links = (
     <>
-      <li className="mr-0 md:mr-10 mb-2 md:mb-0 font-semibold">
+      <li className="mr-0 md:mr-10 mb-2 md:mb-0 font-semibold text-[16px]">
         <MyLink to="/">Home</MyLink>
       </li>
-      <li className="mr-0 md:mr-10 mb-2 md:mb-0 font-semibold">
+      <li className="mr-0 md:mr-10 mb-2 md:mb-0 font-semibold text-[16px]">
         <MyLink to={"/plants"}>Plants</MyLink>
       </li>
 
       {user ? (
-        <li className="mr-0 md:mr-10 mb-2 md:mb-0 font-semibold">
+        <li className="mr-0 md:mr-10 mb-2 md:mb-0 font-semibold text-[16px]">
           <MyLink to={"/myprofile"}>My Profile</MyLink>
         </li>
       ) : (
@@ -39,7 +39,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="navbar bg-base-100 shadow-sm px-5 z-50">
+    <div className="navbar  bg-white/30 backdrop-blur-md border-b border-green-200/50 shadow-sm px-5 z-50 md:py-3 ">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -83,10 +83,10 @@ const Navbar = () => {
               popoverTarget="popover-1"
               style={{ anchorName: "--anchor-1" } /* as React.CSSProperties */}
             >
-              <p className="w-7 h-7">
+              <p className="w-8 h-8 rounded-full">
                 {" "}
                 <img
-                  className="w-full h-full"
+                  className="w-full h-full  rounded-full"
                   src={
                     user?.photoURL || "https://i.ibb.co.com/sdP0yB6x/images.jpg"
                   }
@@ -96,7 +96,7 @@ const Navbar = () => {
             </button>
 
             <ul
-              className="dropdown dropdown-end menu w-52 rounded-box bg-base-100 shadow-sm"
+              className="dropdown dropdown-end menu w-52 rounded-box bg-base-100 shadow-sm text-black"
               popover="auto"
               id="popover-1"
               style={{ positionAnchor: "--anchor-1" }}
@@ -105,10 +105,7 @@ const Navbar = () => {
                 <div>
                   <img
                     className="border w-[50px] h-[50px] mx-auto rounded-full mb-2"
-                    src={
-                      user?.photoURL ||
-                      "https://i.ibb.co.com/sdP0yB6x/images.jpg"
-                    }
+                    src={user.photoURL || "https://i.ibb.co/sdP0yB6x/images.jpg"}
                     alt=""
                     referrerPolicy="no-referrer"
                   />
@@ -126,9 +123,19 @@ const Navbar = () => {
             </ul>
           </div>
         ) : (
-          <Link to="/signin">
-            <button className="btn btn-soft btn-accent">Login</button>
-          </Link>
+              <div>
+
+                <Link className="mr-5 " to="/signup">
+                  <button className="btn btn-outline btn-accent hover:text-white">Registar</button>
+                </Link>
+
+
+                <Link to="/signin">
+            <button className="btn btn-accent text-white">Login</button>
+                </Link>
+                
+                
+          </div>
         )}
       </div>
     </div>

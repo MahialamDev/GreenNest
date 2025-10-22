@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 
 const MyLink = ({children, className, to}) => {
     return (
-      <NavLink to={to} className={({ isActive }) => isActive ? 'text-red-500' : `${className}`}>{children}</NavLink>
+      <NavLink to={to} className={({ isActive }) => isActive ? 'text-[#157759]' : `${className}`}>{children}</NavLink>
     );
 };
 
