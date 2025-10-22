@@ -1,0 +1,36 @@
+import React from "react";
+import MyContainar from "../Layouts/MyContainar";
+import UseAllPlants from "../Hooks/Plants";
+import PlantsCard from "../Components/PlantsCard/PlantsCard";
+import HeroSection from "../Components/Hero/Hero";
+import PlantsTips from "../Components/PlantsTips/PlantsTips";
+import GreenExperts from "../Components/GreenExparts/GreenExparts";
+
+const Home = () => {
+  const { plants } = UseAllPlants();
+  console.log(plants);
+  return (
+      <div>
+          
+          <HeroSection plants={plants} />
+          
+          <MyContainar>
+      <div className="my-5">
+        <h1 className="font-bold text-2xl md:text-4xl">
+          Top Rated Indoor Plants
+        </h1>
+      </div>
+      <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {plants.map((plant) => (
+          <PlantsCard plant={plant}></PlantsCard>
+        ))}
+      </div>
+          </MyContainar>
+          
+          <PlantsTips />
+          <GreenExperts />
+    </div>
+  );
+};
+
+export default Home;

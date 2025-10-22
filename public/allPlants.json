@@ -1,0 +1,74 @@
+[
+  {
+    "plantId": 1,
+    "plantName": "Snake Plant",
+    "category": "Air Purifier",
+    "price": 18,
+    "rating": 4.8,
+    "availableStock": 10,
+    "careLevel": "Easy",
+    "description": "A hardy plant that purifies indoor air and thrives in low light. Perfect for beginners and low-maintenance homes.",
+    "image": "https://i.ibb.co.com/7xY9DWgT/parker-sturdivant-Lh6t-Vz-Dd-Mg-unsplash.jpg",
+    "providerName": "UrbanGreen Studio"
+  },
+  {
+    "plantId": 2,
+    "plantName": "Peace Lily",
+    "category": "Flowering",
+    "price": 22,
+    "rating": 4.6,
+    "availableStock": 15,
+    "careLevel": "Moderate",
+    "description": "A beautiful indoor plant with white blooms that remove toxins and add elegance to your room.",
+    "image": "https://www.mydomaine.com/thmb/4UnbSzKiz0ZbB5vF7LX5XNum7PI=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/1566417254329_20190821-1566417255317-b9314f1d9f7a4668a466c5ffb1913a8f.jpg",
+    "providerName": "GreenAura Nursery"
+  },
+  {
+    "plantId": 3,
+    "plantName": "Spider Plant",
+    "category": "Air Purifier",
+    "price": 14,
+    "rating": 4.7,
+    "availableStock": 20,
+    "careLevel": "Easy",
+    "description": "Known for its cascading leaves, this plant removes formaldehyde and other indoor pollutants.",
+    "image": "https://media.gettyimages.com/id/624884654/photo/spider-plant-home-balcony-india.jpg?s=612x612&w=gi&k=20&c=92vJVyr_Mtmyy_udaOiD7PFgqZQPICZ5UsCMgVjWDAY=",
+    "providerName": "Leaf & Light Co."
+  },
+  {
+    "plantId": 4,
+    "plantName": "Aloe Vera",
+    "category": "Succulent",
+    "price": 12,
+    "rating": 4.9,
+    "availableStock": 25,
+    "careLevel": "Easy",
+    "description": "A low-maintenance succulent with medicinal properties, ideal for bright indoor spots.",
+    "image": "https://media.istockphoto.com/id/171384767/photo/aloe-vera-plant-growth-in-farm.jpg?s=612x612&w=0&k=20&c=O5RciB1rLnEp99_9wPl-EB5pdeEmABe8Rt1oVTbLJ20=",
+    "providerName": "Nature's Corner"
+  },
+  {
+    "plantId": 5,
+    "plantName": "ZZ Plant",
+    "category": "Tropical",
+    "price": 20,
+    "rating": 4.5,
+    "availableStock": 12,
+    "careLevel": "Very Easy",
+    "description": "A stylish glossy-leaved plant that tolerates low light and infrequent watering.",
+    "image": "https://www.pennington.com/all-products/fertilizer/resources/-/media/Project/OneWeb/Pennington/Images/blog/fertilizer/how-to-grow-and-care-for-zz-plants/group-of-zz-plants.jpg",
+    "providerName": "BloomNest Botanicals"
+  },
+  {
+    "plantId": 6,
+    "plantName": "Pothos",
+    "category": "Vine",
+    "price": 16,
+    "rating": 4.7,
+    "availableStock": 18,
+    "careLevel": "Easy",
+    "description": "A trailing vine with heart-shaped leaves, perfect for hanging pots and improving air quality.",
+    "image": "https://www.marthastewart.com/thmb/9etIquryA7k90xAxOOOwAVZMA60=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-2170686151-675aeaba15364e1c876dc485f7e6d8d8.jpg",
+    "providerName": "GreenScape Hub"
+  }
+]

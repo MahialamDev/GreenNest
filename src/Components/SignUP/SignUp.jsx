@@ -1,0 +1,140 @@
+import React, { useContext } from "react";
+import { Link, useNavigate } from "react-router";
+import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import MyContainar from "../../Layouts/MyContainar";
+import {
+  createUserWithEmailAndPassword,
+  // sendEmailVerification,
+  updateProfile,
+} from "firebase/auth";
+import { auth } from "../../Firebase/Firebase.config";
+import { toast } from "react-toastify";
+import { AuthContext } from "../../Contex/AuthContex";
+
+const SignUp = () => {
+  const [show, setShow] = useState(false);
+
+  const {error, setError} = useContext(AuthContext)
+
+   const navigate = useNavigate()
+
+  const handleSingUp = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+    const photoURL = e.target.photo.value;
+    const displayName = e.target.name.value;
+
+
+    if (displayName.length === 0) return toast.warning("Please Enter Your Name")
+  
+    
+    if (email.length === 0) return toast.warning("Please enter a valid email.");
+   
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+    if (!passwordRegex.test(password)) {
+      setError("Password must be at least 6 characters, include one uppercase and one lowercase letter.")
+      toast.warning(error)
+      return;
+    }
+
+
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((res) => {
+        toast("SignUp Successfully !!");
+
+        // updateProfile
+        updateProfile(res.user, {
+          displayName,
+          photoURL,
+        })
+          .then(() => {
+            // Email Verification
+
+            // sendEmailVerification(res.user).then().catch();
+
+            navigate('/signin')
+          })
+          .catch();
+      })
+      .catch((err) => {
+        toast.error(err.message);
+      });
+  };
+  return (
+    <MyContainar className={"min-h-lvh flex items-center justify-center"}>
+      <div className="hero py-5 bg-[#4070F4] flex items-center md:flex-row flex-col-reverse min-h-[70vh] justify-center gap-4 h-full shadow-2xl rounded-xl">
+        <div className=" flex-1 h-full">
+          <form
+            onSubmit={handleSingUp}
+            className="p-5 w-full md:max-w-[350px] mx-auto space-y-4 bg-base-100 shadow rounded-md"
+          >
+            <h1 className="text-center font-semibold text-2xl">
+              Please Sing Up
+            </h1>
+            <div className="w-full">
+              <label htmlFor="" className="w-full text-sm">
+                Name
+              </label>
+              <input type="text" name="name" className="input" />
+            </div>
+            <div className="w-full">
+              <label htmlFor="" className="w-full text-sm">
+                Photo Url
+              </label>
+              <input type="text" name="photo" className="input" />
+            </div>
+            <div className="w-full">
+              <label htmlFor="" className="w-full text-sm">
+                Email
+              </label>
+              <input type="text" name="email" className="input" />
+            </div>
+            <div className="w-full relative">
+              <label htmlFor="" className="w-full text-sm">
+                Password
+              </label>
+              <input
+                type={show ? "text" : "password"}
+                name="password"
+                className="input"
+              />
+              <div
+                className="absolute top-9 right-2 z-50 "
+                onClick={() => setShow(!show)}
+              >
+                {show ? <FaEyeSlash /> : <FaEye />}
+              </div>
+            </div>
+            <div className=" text-sm">
+              <Link to="/signin">
+                Already have an account ?{" "}
+                <span className="text-blue-500">Sign In</span>
+              </Link>
+            </div>
+            <div className="w-full">
+              <input
+                type="submit"
+                value="Sing Up"
+                className="btn w-full bg-[#4070F4] text-white"
+              />
+            </div>
+          </form>
+        </div>
+
+        <div className="flex-1 h-full flex flex-col text-white space-y-5 px-5">
+          <h1 className="font-bold md:text-5xl text-4xl">
+            Beautiful SignUp <br /> Form
+          </h1>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam enim
+            perferendis non quod cum consectetur animi, natus ipsa iure. Animi.
+          </p>
+        </div>
+      </div>
+    </MyContainar>
+  );
+};
+
+export default SignUp;
