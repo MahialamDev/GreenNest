@@ -56,7 +56,7 @@ const SignUp = () => {
   };
 
   return (
-    <MyContainar className={"min-h-lvh flex items-center justify-center"}>
+    <MyContainar className={"min-h-lvh flex items-center justify-center text-black"}>
       <div className="hero py-5 bg-[#ADDBC7] flex items-center md:flex-row flex-col-reverse min-h-[70vh] justify-center gap-4 h-full shadow-2xl rounded-xl">
         {/* Left Side: SignUp Form */}
         <div className="flex-1 h-full p-2">

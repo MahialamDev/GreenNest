@@ -61,14 +61,14 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex="-1"
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            className="menu menu-sm dropdown-content bg-[#0F2B20] border border-green-100 py-4 rounded-box z-1 mt-3 w-52 p-2 shadow text-xl"
           >
             {" "}
             {links}
           </ul>
         </div>
 
-        <a className="btn btn-ghost text-xl">🍃 GreenNest</a>
+        <Link className="btn btn-ghost text-xl bg-transparent border-none outline-none">🍃 GreenNest</Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">{links}</ul>
@@ -96,41 +96,47 @@ const Navbar = () => {
             </button>
 
             <ul
-              className="dropdown dropdown-end menu w-52 rounded-box bg-base-100 shadow-sm text-black"
-              popover="auto"
-              id="popover-1"
-              style={{ positionAnchor: "--anchor-1" }}
-            >
-              <div className="flex items-center flex-col space-y-4">
-                <div>
-                  <img
-                    className="border w-[50px] h-[50px] mx-auto rounded-full mb-2"
-                    src={user.photoURL || "https://i.ibb.co/sdP0yB6x/images.jpg"}
-                    alt=""
-                    referrerPolicy="no-referrer"
-                  />
-                  <p>Email : {user.email}</p>
-                  <p>Name : {user.displayName}</p>
-                </div>
+  className="dropdown dropdown-end menu w-56 rounded-2xl bg-[#E6F7E7]/95 shadow-lg backdrop-blur-md text-[#157759] border border-[#CDE9CD]"
+  popover="auto"
+  id="popover-1"
+  style={{ positionAnchor: "--anchor-1" }}
+>
+  <div className="flex flex-col items-center space-y-4 p-4">
+    <div className="flex flex-col items-center">
+      <img
+        className="border-2 border-[#CDE9CD] w-16 h-16 mx-auto rounded-full shadow-sm hover:scale-105 transition-transform duration-300"
+        src={user.photoURL || "https://i.ibb.co/sdP0yB6x/images.jpg"}
+        alt="User"
+        referrerPolicy="no-referrer"
+      />
+      <p className="text-sm font-medium mt-2 flex items-center gap-1">
+        <span className="text-[#157759]/80 font-semibold text-[18px]">{user.displayName || "Unknown"}</span>
+      </p>
+      <p className="text-sm flex items-center gap-1">
+        <span className="text-gray-700">{user.email}</span>
+      </p>
+    </div>
 
-                <button
-                  onClick={handleLogOut}
-                  className="btn w-full bg-[#4070F4] text-white"
-                >
-                  LogOut
-                </button>
-              </div>
-            </ul>
+    <button
+      onClick={handleLogOut}
+      className="w-full py-2 rounded-xl bg-[#157759] hover:bg-[#125c45] text-white font-semibold shadow-md transition-all duration-300 flex items-center justify-center gap-2"
+    >
+      {/* <FaSignOutAlt /> */}
+      Log Out
+    </button>
+  </div>
+</ul>
+
           </div>
         ) : (
-              <div>
+              <div className="flex items-center gap-5">
 
-                <Link className="mr-5 " to="/signup">
+                <Link className="hidden md:inline-block" to="/signup" >
                   <button className="btn btn-outline btn-accent hover:text-white">Registar</button>
                 </Link>
 
 
-                <Link to="/signin">
+                <Link  to="/signin">
             <button className="btn btn-accent text-white">Login</button>
                 </Link>
                 

@@ -2,3 +2,7 @@
 @plugin "daisyui";
 
 
+body {
+  background-color: #0F2B20;
+  color: #E6F7E7;
+}

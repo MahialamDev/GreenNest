@@ -1,6 +1,12 @@
 import React from 'react';
+import { toast } from 'react-toastify';
 
-const DetailsCard = ({plant}) => {
+const DetailsCard = ({ plant }) => {
+  const handleBook = (e) => {
+    e.preventDefault()
+    e.target.reset()
+    toast("Booking Successfully!!");
+  }
     return (
         <div className="max-w-6xl mx-auto p-6">
       <div className="bg-white shadow-lg rounded-xl overflow-hidden">
@@ -30,9 +36,9 @@ const DetailsCard = ({plant}) => {
           </div>
 
           {/* Book Consultation Form */}
-          <div className="md:w-1/2 p-4 border rounded-lg shadow-sm bg-gray-50">
+          <div className="md:w-1/2 p-4 border rounded-lg shadow-sm bg-gray-50 text-black">
             <h2 className="text-2xl font-semibold text-green-700 mb-4">Book Consultation</h2>
-            <form className="flex flex-col gap-3">
+            <form onSubmit={handleBook}  className="flex flex-col gap-3">
               <input
                 type="text"
                 placeholder="Your Name"
@@ -57,11 +63,12 @@ const DetailsCard = ({plant}) => {
                 className="border p-2 rounded focus:ring-2 focus:ring-green-500 focus:outline-none"
                 rows={3}
               />
-              <button
+                <button
+                  
                 type="submit"
-                className="bg-green-600 text-white font-semibold py-2 rounded hover:bg-green-700 transition"
+                className=" text-white font-semibold py-2 rounded bg-[#157759] hover:bg-[#125c45] transition"
               >
-                Book Consultation
+                Book Now
               </button>
             </form>
           </div>
