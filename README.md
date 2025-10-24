@@ -6,7 +6,7 @@
 ## Overview  
 GreenNest একটি সিঙ্গেল-পেজ ওয়েব অ্যাপ যেখানে ইউজাররা ইনডোর প্ল্যান্ট দেখার, কিনতে পারার এবং প্ল্যান্ট কেয়ার গাইড পেতে পারে।  
 
-## 주요 ফিচার  
+## ফিচার  
 - Firebase Authentication (Signup, Login, Google Sign-In, Forgot Password)  
 - Indoor plant এর JSON ডেটা ব্যবহার করে প্রোডাক্ট লিস্টিং  
 - Protected route যেখানে লগইন না থাকলে রিডাইরেক্ট হয়  
