@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {
   GoogleAuthProvider,
   sendPasswordResetEmail,
@@ -8,7 +8,7 @@ import {
 } from "firebase/auth";
 
 import { toast } from "react-toastify";
-import { useContext, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import MyContainar from "../../Layouts/MyContainar";
 import { auth } from "../../Firebase/Firebase.config";
@@ -18,6 +18,14 @@ const Signin = () => {
   const { user, setUser } = useContext(AuthContext);
   const emailRef = useRef(null);
   const [show, setShow] = useState(false);
+
+  const navigate = useNavigate()
+  
+  useEffect(() => {
+    if (user) {
+    navigate("/")
+  }
+  },[user])
 
   const handleSignIn = (e) => {
     e.preventDefault();

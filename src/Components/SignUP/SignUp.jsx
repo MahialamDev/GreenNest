@@ -1,9 +1,13 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import MyContainar from "../../Layouts/MyContainar";
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  signOut,
+  updateProfile,
+} from "firebase/auth";
 import { auth } from "../../Firebase/Firebase.config";
 import { toast } from "react-toastify";
 import { AuthContext } from "../../Contex/AuthContex";
@@ -11,7 +15,7 @@ import { AuthContext } from "../../Contex/AuthContex";
 const SignUp = () => {
   const [show, setShow] = useState(false);
 
-  const { error, setError } = useContext(AuthContext);
+  const { error, setError, setUser } = useContext(AuthContext);
 
   const navigate = useNavigate();
 
@@ -36,10 +40,18 @@ const SignUp = () => {
       return;
     }
 
+    const handleLogOut = () => {
+      signOut(auth)
+        .then(() => {
+          setUser(null);
+        })
+        .catch((err) => toast(err.message));
+    };
+
     createUserWithEmailAndPassword(auth, email, password)
       .then((res) => {
         toast("SignUp Successfully !!");
-
+        handleLogOut();
         // updateProfile
         updateProfile(res.user, {
           displayName,
@@ -56,7 +68,9 @@ const SignUp = () => {
   };
 
   return (
-    <MyContainar className={"min-h-lvh flex items-center justify-center text-black"}>
+    <MyContainar
+      className={"min-h-lvh flex items-center justify-center text-black"}
+    >
       <div className="hero py-5 bg-[#ADDBC7] flex items-center md:flex-row flex-col-reverse min-h-[70vh] justify-center gap-4 h-full shadow-2xl rounded-xl">
         {/* Left Side: SignUp Form */}
         <div className="flex-1 h-full p-2">

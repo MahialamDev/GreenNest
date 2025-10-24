@@ -68,7 +68,9 @@ const Navbar = () => {
           </ul>
         </div>
 
-        <Link className="btn btn-ghost text-xl bg-transparent border-none outline-none">🍃 GreenNest</Link>
+        <Link className="btn btn-ghost text-xl bg-transparent border-none outline-none">
+          🍃 GreenNest
+        </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">{links}</ul>
@@ -86,7 +88,7 @@ const Navbar = () => {
               <p className="w-8 h-8 rounded-full">
                 {" "}
                 <img
-                  className="w-full h-full  rounded-full"
+                  className="w-full h-full object-cover border-2 border-[#22C55E] rounded-full"
                   src={
                     user?.photoURL || "https://i.ibb.co.com/sdP0yB6x/images.jpg"
                   }
@@ -96,51 +98,52 @@ const Navbar = () => {
             </button>
 
             <ul
-  className="dropdown dropdown-end menu w-56 rounded-2xl bg-[#E6F7E7]/95 shadow-lg backdrop-blur-md text-[#157759] border border-[#CDE9CD]"
-  popover="auto"
-  id="popover-1"
-  style={{ positionAnchor: "--anchor-1" }}
->
-  <div className="flex flex-col items-center space-y-4 p-4">
-    <div className="flex flex-col items-center">
-      <img
-        className="border-2 border-[#CDE9CD] w-16 h-16 mx-auto rounded-full shadow-sm hover:scale-105 transition-transform duration-300"
-        src={user.photoURL || "https://i.ibb.co/sdP0yB6x/images.jpg"}
-        alt="User"
-        referrerPolicy="no-referrer"
-      />
-      <p className="text-sm font-medium mt-2 flex items-center gap-1">
-        <span className="text-[#157759]/80 font-semibold text-[18px]">{user.displayName || "Unknown"}</span>
-      </p>
-      <p className="text-sm flex items-center gap-1">
-        <span className="text-gray-700">{user.email}</span>
-      </p>
-    </div>
+              className="dropdown dropdown-end menu w-56 rounded-2xl bg-[#E6F7E7]/95 shadow-lg backdrop-blur-md text-[#157759] border border-[#CDE9CD]"
+              popover="auto"
+              id="popover-1"
+              style={{ positionAnchor: "--anchor-1" }}
+            >
+              <div className="flex flex-col items-center space-y-4 p-4">
+                <div className="flex flex-col items-center">
+                  <img
+                    className="border-2 border-[#157759] object-cover w-16 h-16 mx-auto rounded-full shadow-sm hover:scale-105 transition-transform duration-300"
+                    src={
+                      user.photoURL || "https://i.ibb.co/sdP0yB6x/images.jpg"
+                    }
+                    alt="User"
+                    referrerPolicy="no-referrer"
+                  />
+                  <p className="text-sm font-medium mt-2 flex items-center gap-1">
+                    <span className="text-[#157759]/80 font-semibold text-[18px]">
+                      {user.displayName || "Unknown"}
+                    </span>
+                  </p>
+                  <p className="text-sm flex items-center gap-1">
+                    <span className="text-gray-700">{user.email}</span>
+                  </p>
+                </div>
 
-    <button
-      onClick={handleLogOut}
-      className="w-full py-2 rounded-xl bg-[#157759] hover:bg-[#125c45] text-white font-semibold shadow-md transition-all duration-300 flex items-center justify-center gap-2"
-    >
-      {/* <FaSignOutAlt /> */}
-      Log Out
-    </button>
-  </div>
-</ul>
-
+                <button
+                  onClick={handleLogOut}
+                  className="w-full py-2 rounded-xl bg-[#157759] hover:bg-[#125c45] text-white font-semibold shadow-md transition-all duration-300 flex items-center justify-center gap-2"
+                >
+                  {/* <FaSignOutAlt /> */}
+                  Log Out
+                </button>
+              </div>
+            </ul>
           </div>
         ) : (
-              <div className="flex items-center gap-5">
+          <div className="flex items-center gap-5">
+            <Link className="hidden md:inline-block" to="/signup">
+              <button className="btn btn-outline btn-accent hover:text-white">
+                Registar
+              </button>
+            </Link>
 
-                <Link className="hidden md:inline-block" to="/signup" >
-                  <button className="btn btn-outline btn-accent hover:text-white">Registar</button>
-                </Link>
-
-
-                <Link  to="/signin">
-            <button className="btn btn-accent text-white">Login</button>
-                </Link>
-                
-                
+            <Link to="/signin">
+              <button className="btn btn-accent text-white">Login</button>
+            </Link>
           </div>
         )}
       </div>

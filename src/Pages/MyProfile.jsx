@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../Contex/AuthContex";
 import { signOut, updateProfile } from "firebase/auth";
 import { auth } from "../Firebase/Firebase.config";
@@ -22,12 +22,20 @@ const MyProfile = () => {
     user?.photoURL || "https://i.ibb.co/sdP0yB6x/images.jpg"
   );
 
+   useEffect(() => {
+    if (user) {
+      setName(user.displayName || "");
+      setPhotoURL(user.photoURL || "https://i.ibb.co/sdP0yB6x/images.jpg");
+    }
+  }, [user]);
+
   const navigate = useNavigate();
 
   const handleEditProfile = () => setEdit(!edit);
 
   const handleSave = () => {
     if (!auth.currentUser) return;
+    if (name.length === 0) return toast.error("Please enter your name.")
 
     updateProfile(auth.currentUser, {
       displayName: name,
