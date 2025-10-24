@@ -5,6 +5,7 @@ import PlantsCard from "../Components/PlantsCard/PlantsCard";
 import HeroSection from "../Components/Hero/HeroSection";
 import PlantsTips from "../Components/PlantsTips/PlantsTips";
 import GreenExperts from "../Components/GreenExparts/GreenExparts";
+import PlantOfTheWeek from "../Components/PlantOfTheWeek/PlantOfTheWeek";
 
 const Home = () => {
   const { plants } = UseAllPlants();
@@ -30,7 +31,8 @@ const Home = () => {
           </MyContainar>
           
           <PlantsTips />
-          <GreenExperts />
+      <GreenExperts />
+      < PlantOfTheWeek></PlantOfTheWeek>
     </div>
   );
 };
