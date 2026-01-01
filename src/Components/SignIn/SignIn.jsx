@@ -9,10 +9,11 @@ import {
 
 import { toast } from "react-toastify";
 import { useContext, useEffect, useRef, useState } from "react";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash , FaGoogle} from "react-icons/fa";
 import MyContainar from "../../Layouts/MyContainar";
 import { auth } from "../../Firebase/Firebase.config";
 import { AuthContext } from "../../Contex/AuthContex";
+import { MdEmail, MdLock } from "react-icons/md";
 
 const Signin = () => {
   const { user, setUser } = useContext(AuthContext);
@@ -70,153 +71,154 @@ const Signin = () => {
   };
 
   return (
-    <MyContainar className={"min-h-lvh flex items-center justify-center text-black"}>
-      <div className="hero py-5 bg-[#ADDBC7] flex items-center md:flex-row flex-col-reverse min-h-[70vh] justify-center gap-4 h-full shadow-2xl rounded-xl">
-        {/* Left Side: SignIn Form */}
-        <div className="flex-1 h-full">
-          <div className="p-5 w-full max-w-[350px] mx-auto bg-base-100 shadow rounded-md">
-            {!user && (
-              <div className="p-2">
-                <form onSubmit={handleSignIn} className="space-y-4">
-                  <h1 className="text-center font-semibold text-2xl">
-                    Please Sign In
-                  </h1>
+<section className="bg-gradient-to-br from-[#ADDBC7] to-[#e8f5ef]">
+  <MyContainar className="min-h-lvh flex items-center justify-center px-4">
+    <div
+      className="w-full max-w-5xl flex flex-col md:flex-row items-center gap-6
+      bg-white/60 backdrop-blur-lg shadow-2xl rounded-2xl overflow-hidden"
+    >
+      {/* Left: Form */}
+      <div className="flex-1 w-full flex justify-center py-8">
+        <div className="w-full max-w-[360px] bg-white rounded-xl shadow-lg p-6">
+          {!user && (
+            <form onSubmit={handleSignIn} className="space-y-4 text-[#157759]/60">
+              <h1 className="text-2xl font-bold text-center text-gray-800">
+                Sign In
+              </h1>
 
-                  <div className="w-full">
-                    <label htmlFor="" className="w-full text-sm">
-                      Email
-                    </label>
-                    <input
-                      ref={emailRef}
-                      type="text"
-                      name="email"
-                      className="input"
-                    />
-                  </div>
-
-                  <div className="w-full relative">
-                    <label htmlFor="" className="w-full text-sm">
-                      Password
-                    </label>
-                    <input
-                      type={show ? "text" : "password"}
-                      name="password"
-                      className="input"
-                    />
-                    <div
-                      className="absolute top-9 right-2 z-50"
-                      onClick={() => setShow(!show)}
-                    >
-                      {show ? <FaEyeSlash /> : <FaEye />}
-                    </div>
-                  </div>
-
-                  <div className="text-sm">
-                    <button
-                      type="button"
-                      className="text-[#157759] cursor-pointer"
-                      onClick={handleForgetPass}
-                    >
-                      Forget Password?
-                    </button>
-                  </div>
-
-                  <div className="w-full">
-                    <input
-                      type="submit"
-                      value="Sign In"
-                      className="btn w-full bg-[#157759] text-white"
-                    />
-                  </div>
-                </form>
-
-                <div className="text-center font-sm text-gray-400">
-                  <p className="my-2">Or</p>
-                </div>
-
-                <button
-                  onClick={handleGoogleLogin}
-                  className="btn w-full text-black border-[#e5e5e5]"
-                >
-                  <svg
-                    aria-label="Google logo"
-                    width="16"
-                    height="16"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 512 512"
-                  >
-                    <g>
-                      <path d="m0 0H512V512H0" fill="#fff"></path>
-                      <path
-                        fill="#34a853"
-                        d="M153 292c30 82 118 95 171 60h62v48A192 192 0 0190 341"
-                      ></path>
-                      <path
-                        fill="#4285f4"
-                        d="m386 400a140 175 0 0053-179H260v74h102q-7 37-38 57"
-                      ></path>
-                      <path
-                        fill="#fbbc02"
-                        d="m90 341a208 200 0 010-171l63 49q-12 37 0 73"
-                      ></path>
-                      <path
-                        fill="#ea4335"
-                        d="m153 219c22-69 116-109 179-50l55-54c-78-75-230-72-297 55"
-                      ></path>
-                    </g>
-                  </svg>
-                  Login with Google
-                </button>
-
-                <div className="mt-4 text-sm text-center">
-                  <Link to="/signup">
-                    Don't have an account?{" "}
-                    <span className="text-[#157759]">Sign Up</span>
-                  </Link>
-                </div>
-              </div>
-            )}
-
-            {user && (
-              <div className="flex items-center flex-col space-y-4">
-                <div>
-                  <img
-                    className="border w-[50px] h-[50px] mx-auto rounded-full mb-2"
-                    src={
-                      user?.photoURL ||
-                      "https://i.ibb.co.com/sdP0yB6x/images.jpg"
-                    }
-                    alt=""
-                    referrerPolicy="no-referrer"
+              {/* Email */}
+              <div>
+                <label className="text-sm text-gray-600">Email</label>
+                <div className="relative">
+                  <MdEmail
+                    className="absolute left-3 top-1/2 -translate-y-1/2
+                    text-gray-400 z-10 pointer-events-none"
                   />
-                  <p className="text-[#157759]">Email: {user.email}</p>
-                  <p className="text-[#157759]">Name: {user.displayName}</p>
+                  <input
+                    ref={emailRef}
+                    type="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    className="input input-bordered w-full pl-10
+                    focus:border-[#157759]"
+                    required
+                  />
                 </div>
+              </div>
 
+              {/* Password */}
+              <div>
+                <label className="text-sm text-gray-600">Password</label>
+                <div className="relative">
+                  <MdLock
+                    className="absolute left-3 top-1/2 -translate-y-1/2
+                    text-gray-400 z-10 pointer-events-none"
+                  />
+                  <input
+                    type={show ? "text" : "password"}
+                    name="password"
+                    placeholder="••••••••"
+                    className="input input-bordered w-full pl-10 pr-10
+                    focus:border-[#157759]"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShow(!show)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2
+                    text-gray-500 hover:text-[#157759] z-20"
+                  >
+                    {show ? <FaEyeSlash /> : <FaEye />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Forgot */}
+              <div className="text-right">
                 <button
-                  onClick={handleLogOut}
-                  className="btn w-full bg-[#157759] text-white"
+                  type="button"
+                  onClick={handleForgetPass}
+                  className="text-sm text-[#157759] hover:underline"
                 >
-                  LogOut
+                  Forgot password?
                 </button>
               </div>
-            )}
-          </div>
-        </div>
 
-        {/* Right Side: Info */}
-        <div className="flex-1 h-full flex flex-col space-y-5 px-5 py-10">
-          <h1 className="font-extrabold md:text-5xl text-4xl leading-tight">
-            Welcome Back! <br /> Sign In to Your Account
-          </h1>
-          <p className="text-gray-700 text-lg md:text-xl leading-relaxed">
-            Access your personalized dashboard, manage your preferences, and
-            connect with a supportive community. Sign in now to continue your
-            journey with us.
-          </p>
+              {/* Submit */}
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-xl bg-[#157759]
+                text-white font-medium transition-all
+                hover:scale-[1.02] hover:shadow-lg"
+              >
+                Sign In
+              </button>
+
+              {/* Divider */}
+              <div className="text-center text-gray-400 text-sm">OR</div>
+
+              {/* Google */}
+              <button
+                type="button"
+                onClick={handleGoogleLogin}
+                className="w-full flex items-center justify-center gap-2
+                py-2.5 border rounded-xl hover:bg-gray-100 transition"
+              >
+                <FaGoogle className="text-red-500" />
+                Continue with Google
+              </button>
+
+              {/* Signup */}
+              <p className="text-sm text-center text-gray-600">
+                Don’t have an account?{" "}
+                <Link to="/signup" className="text-[#157759] font-medium">
+                  Sign Up
+                </Link>
+              </p>
+            </form>
+          )}
+
+          {/* Logged In */}
+          {user && (
+            <div className="flex flex-col items-center space-y-4">
+              <img
+                className="w-16 h-16 rounded-full border"
+                src={
+                  user.photoURL ||
+                  "https://i.ibb.co/sdP0yB6x/images.jpg"
+                }
+                alt=""
+                referrerPolicy="no-referrer"
+              />
+              <p className="text-sm text-gray-700">{user.email}</p>
+              <p className="font-medium">{user.displayName}</p>
+
+              <button
+                onClick={handleLogOut}
+                className="w-full py-2 rounded-xl
+                bg-[#157759] text-white"
+              >
+                Logout
+              </button>
+            </div>
+          )}
         </div>
       </div>
-    </MyContainar>
+
+      {/* Right: Info */}
+      <div className="flex-1 px-8 py-10 text-center md:text-left">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-800">
+          Welcome Back 👋
+        </h1>
+        <p className="mt-4 text-gray-600 text-lg leading-relaxed">
+          Sign in to access your dashboard, manage bookings, and stay connected
+          with everything you need — all in one place.
+        </p>
+      </div>
+    </div>
+  </MyContainar>
+</section>
+
   );
 };
 

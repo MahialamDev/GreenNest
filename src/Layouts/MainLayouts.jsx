@@ -7,7 +7,7 @@ const MainLayouts = () => {
     return (
         <div className='min-h-lvh flex flex-col overflow-x-hidden'>
             <Navbar />
-            <div className='flex-1'>
+            <div className='flex-1 overflow-x-hidden'>
                 <Outlet />
             </div>
             <Footer />

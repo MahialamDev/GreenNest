@@ -4,48 +4,94 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 
-const HeroSection =({ plants }) => {
-  const slicePlants = plants.slice(0, 4);
+import bg1 from "../../assets/bg-1.png";
+import bg2 from "../../assets/bg-2.png";
+import bg3 from "../../assets/bg-3.png";
 
+const slides = [
+  {
+    img: bg1,
+    title: "Bring Nature Into Your Home",
+    subtitle: "Fresh plants, modern lifestyle",
+  },
+  {
+    img: bg2,
+    title: "Grow Green, Live Better",
+    subtitle: "Sustainable & beautiful plants",
+  },
+  {
+    img: bg3,
+    title: "Plants That Inspire Life",
+    subtitle: "Nature meets modern design",
+  },
+];
+
+const HeroSection = () => {
   return (
-    <section className="relative w-full h-[90vh] overflow-hidden">
+    <section className="relative w-full h-[400px] md:h-[520px] overflow-hidden">
       <Swiper
         modules={[Autoplay, Pagination]}
-        autoplay={{ delay: 4000, disableOnInteraction: false }}
+        autoplay={{ delay: 4500, disableOnInteraction: false }}
         pagination={{ clickable: true }}
-        loop={true} 
+        loop
         className="h-full"
       >
-        {slicePlants.map((slide, index) => (
+        {slides.map((slide, index) => (
           <SwiperSlide key={index}>
             <div
-              className="w-full h-full bg-cover bg-center relative"
-              style={{ backgroundImage: `url(${slide.image})` }}
+              className="relative w-full h-full bg-cover bg-center"
+              style={{ backgroundImage: `url(${slide.img})` }}
             >
-              <div className="absolute inset-0 bg-black/40"></div>
-              <motion.div
-                className="relative z-10 h-full flex flex-col justify-center items-center text-center text-white px-4"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: "easeOut" }}
-              >
-                <h1 className="text-4xl md:text-6xl font-bold drop-shadow-lg">
-                  {slide.description}
-                </h1>
-                <motion.button
-                  className="mt-8 px-8 py-3 bg-green-600 hover:bg-green-700 rounded-2xl text-white font-medium shadow-lg transition"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/70" />
+
+              {/* Content */}
+              <div className="relative z-10 h-full flex items-center justify-center px-4">
+                <motion.div
+                  className="max-w-2xl text-center backdrop-blur-md
+                  bg-white/10 border border-white/20 rounded-3xl
+                  px-8 py-10 shadow-2xl"
+                  initial={{ opacity: 0, y: 50 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1, ease: "easeOut" }}
                 >
-                  Explore More
-                </motion.button>
-              </motion.div>
+                  <motion.h1
+                    className="text-4xl md:text-6xl font-extrabold
+                    text-white leading-tight drop-shadow-xl"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                  >
+                    {slide.title}
+                  </motion.h1>
+
+                  <motion.p
+                    className="mt-4 text-lg md:text-xl text-gray-200"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
+                  >
+                    {slide.subtitle}
+                  </motion.p>
+
+                  <motion.button
+                    className="mt-8 px-10 py-3 rounded-full
+                    bg-green-600 text-white font-medium
+                    shadow-lg shadow-green-500/30
+                    hover:bg-green-700 transition"
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    Explore Collection
+                  </motion.button>
+                </motion.div>
+              </div>
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
     </section>
   );
-}
+};
 
 export default HeroSection;

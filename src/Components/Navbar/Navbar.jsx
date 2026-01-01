@@ -6,6 +6,7 @@ import { signOut } from "firebase/auth";
 import { toast } from "react-toastify";
 import { auth } from "../../Firebase/Firebase.config";
 import { FadeLoader, MoonLoader } from "react-spinners";
+import { FiUserPlus, FiLogIn } from "react-icons/fi";
 
 const Navbar = () => {
   const { user, setUser, loading } = useContext(AuthContext);
@@ -134,17 +135,27 @@ const Navbar = () => {
             </ul>
           </div>
         ) : (
-          <div className="flex items-center gap-5">
-            <Link className="hidden md:inline-block" to="/signup">
-              <button className="btn btn-outline btn-accent hover:text-white">
-                Registar
-              </button>
-            </Link>
+          <div className="flex items-center gap-4">
+  {/* Register */}
+  <Link to="/signup" className="hidden md:inline-block">
+    <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-accent 
+      text-accent font-medium transition-all duration-300
+      hover:bg-accent hover:text-white hover:shadow-lg hover:scale-105">
+      <FiUserPlus className="text-lg" />
+      Register
+    </button>
+  </Link>
 
-            <Link to="/signin">
-              <button className="btn btn-accent text-white">Login</button>
-            </Link>
-          </div>
+  {/* Login */}
+  <Link to="/signin">
+    <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent 
+      text-white font-medium transition-all duration-300
+      hover:shadow-lg hover:scale-105 active:scale-95">
+      <FiLogIn className="text-lg" />
+      Login
+    </button>
+  </Link>
+</div>
         )}
       </div>
     </div>

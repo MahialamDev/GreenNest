@@ -11,7 +11,7 @@ const Home = () => {
   const { plants } = UseAllPlants();
   console.log(plants);
   return (
-      <div>
+      <div >
           
       <div>
          <HeroSection plants={plants} />
@@ -20,10 +20,10 @@ const Home = () => {
           <MyContainar>
       <div className="my-5">
         <h1 className="font-bold text-2xl md:text-4xl">
-          Top Rated Indoor Plants
+          Top Rated <span className="text-[#22C55E]">Indoor</span> Plants
         </h1>
       </div>
-      <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 overflow-x-hidden">
         {plants.map((plant) => (
           <PlantsCard plant={plant}></PlantsCard>
         ))}

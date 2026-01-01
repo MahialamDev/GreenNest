@@ -1,7 +1,7 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext} from "react";
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaUser, FaImage } from "react-icons/fa";
 import MyContainar from "../../Layouts/MyContainar";
 import {
   createUserWithEmailAndPassword,
@@ -11,6 +11,7 @@ import {
 import { auth } from "../../Firebase/Firebase.config";
 import { toast } from "react-toastify";
 import { AuthContext } from "../../Contex/AuthContex";
+import { MdEmail, MdLock } from "react-icons/md";
 
 const SignUp = () => {
   const [show, setShow] = useState(false);
@@ -68,83 +69,139 @@ const SignUp = () => {
   };
 
   return (
-    <MyContainar
-      className={"min-h-lvh flex items-center justify-center text-black"}
+<section className="bg-gradient-to-br from-[#ADDBC7] to-[#e8f5ef]">
+  <MyContainar className="min-h-lvh flex items-center justify-center px-4">
+    <div
+      className="w-full max-w-5xl flex flex-col md:flex-row items-center gap-6
+      bg-white/60 backdrop-blur-lg shadow-2xl rounded-2xl overflow-hidden"
     >
-      <div className="hero py-5 bg-[#ADDBC7] flex items-center md:flex-row flex-col-reverse min-h-[70vh] justify-center gap-4 h-full shadow-2xl rounded-xl">
-        {/* Left Side: SignUp Form */}
-        <div className="flex-1 h-full p-2">
-          <form
-            onSubmit={handleSingUp}
-            className="p-5 w-full md:max-w-[350px] mx-auto space-y-4 bg-base-100 shadow rounded-md"
-          >
-            <h1 className="text-center font-semibold text-2xl ">
-              Please Sign Up
-            </h1>
-            <div className="w-full">
-              <label htmlFor="" className="w-full text-sm ">
-                Name
-              </label>
-              <input type="text" name="name" className="input" />
+      {/* Left: Sign Up Form */}
+      <div className="flex-1 w-full flex justify-center py-8">
+        <form
+          onSubmit={handleSingUp}
+          className="w-full max-w-[380px] bg-white rounded-xl shadow-lg p-6 space-y-4 text-[#157759]/60"
+        >
+          <h1 className="text-2xl font-bold text-center text-gray-800">
+            Create Account
+          </h1>
+
+          {/* Name */}
+          <div>
+            <label className="text-sm text-gray-600">Full Name</label>
+            <div className="relative">
+              <FaUser
+                className="absolute left-3 top-1/2 -translate-y-1/2
+                text-gray-400 z-10 pointer-events-none"
+              />
+              <input
+                type="text"
+                name="name"
+                placeholder="John Doe"
+                className="input input-bordered w-full pl-10
+                focus:border-[#157759]"
+                required
+              />
             </div>
-            <div className="w-full">
-              <label htmlFor="" className="w-full text-sm ">
-                Photo Url
-              </label>
-              <input type="text" name="photo" className="input" />
+          </div>
+
+          {/* Photo URL */}
+          <div>
+            <label className="text-sm text-gray-600">Photo URL</label>
+            <div className="relative">
+              <FaImage
+                className="absolute left-3 top-1/2 -translate-y-1/2
+                text-gray-400 z-10 pointer-events-none"
+              />
+              <input
+                type="text"
+                name="photo"
+                placeholder="https://photo.url"
+                className="input input-bordered w-full pl-10
+                focus:border-[#157759]"
+              />
             </div>
-            <div className="w-full">
-              <label htmlFor="" className="w-full text-sm ">
-                Email
-              </label>
-              <input type="text" name="email" className="input" />
+          </div>
+
+          {/* Email */}
+          <div>
+            <label className="text-sm text-gray-600">Email</label>
+            <div className="relative">
+              <MdEmail
+                className="absolute left-3 top-1/2 -translate-y-1/2
+                text-gray-400 z-10 pointer-events-none"
+              />
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                className="input input-bordered w-full pl-10
+                focus:border-[#157759]"
+                required
+              />
             </div>
-            <div className="w-full relative">
-              <label htmlFor="" className="w-full text-sm ">
-                Password
-              </label>
+          </div>
+
+          {/* Password */}
+          <div>
+            <label className="text-sm text-gray-600">Password</label>
+            <div className="relative">
+              <MdLock
+                className="absolute left-3 top-1/2 -translate-y-1/2
+                text-gray-400 z-10 pointer-events-none"
+              />
               <input
                 type={show ? "text" : "password"}
                 name="password"
-                className="input"
+                placeholder="••••••••"
+                className="input input-bordered w-full pl-10 pr-10
+                focus:border-[#157759]"
+                required
               />
-              <div
-                className="absolute top-9 right-2 z-50"
+              <button
+                type="button"
                 onClick={() => setShow(!show)}
+                className="absolute right-3 top-1/2 -translate-y-1/2
+                text-gray-500 hover:text-[#157759] z-20"
               >
                 {show ? <FaEyeSlash /> : <FaEye />}
-              </div>
+              </button>
             </div>
-            <div className="text-sm">
-              <Link to="/signin">
-                Already have an account?{" "}
-                <span className="text-[#157759]">Sign In</span>
-              </Link>
-            </div>
-            <div className="w-full">
-              <input
-                type="submit"
-                value="Sign Up"
-                className="btn w-full bg-[#157759] text-white"
-              />
-            </div>
-          </form>
-        </div>
-
-        <div className="flex-1 h-full flex flex-col space-y-5 px-5">
-          <div className="max-w-2xl mx-auto px-4 py-12 text-center md:text-left">
-            <h1 className="font-extrabold md:text-5xl text-4xl text-gray-900 leading-tight">
-              Join Our Community <br /> and Unlock New Possibilities
-            </h1>
-            <p className="mt-4 text-gray-700 text-lg md:text-xl leading-relaxed">
-              Create your account today and gain access to exclusive features,
-              helpful resources, and a supportive community ready to help you
-              grow. Sign up now and start your journey!
-            </p>
           </div>
-        </div>
+
+          {/* Redirect */}
+          <p className="text-sm text-center text-gray-600">
+            Already have an account?{" "}
+            <Link to="/signin" className="text-[#157759] font-medium">
+              Sign In
+            </Link>
+          </p>
+
+          {/* Submit */}
+          <button
+            type="submit"
+            className="w-full py-2.5 rounded-xl bg-[#157759]
+            text-white font-medium transition-all
+            hover:scale-[1.02] hover:shadow-lg"
+          >
+            Sign Up
+          </button>
+        </form>
       </div>
-    </MyContainar>
+
+      {/* Right: Info */}
+      <div className="flex-1 px-8 py-10 text-center md:text-left">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-800">
+          Join Our Community 🚀
+        </h1>
+        <p className="mt-4 text-gray-600 text-lg leading-relaxed">
+          Create your account to unlock powerful features, manage your services,
+          and become part of a growing community built for success.
+        </p>
+      </div>
+    </div>
+  </MyContainar>
+</section>
+
   );
 };
 
