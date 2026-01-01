@@ -1,7 +1,7 @@
 # 🍃 GreenNest – Indoor Plant Care & Store
 
 **Live Site:** [https://green-nest24.netlify.app/](https://green-nest24.netlify.app/)  
-**GitHub Repository:** [https://github.com/programming-hero-web-course2/b12-a9-firesheild-ffrahat](https://github.com/programming-hero-web-course2/b12-a9-firesheild-ffrahat)
+**GitHub Repository:** [https://github.com/MahialamDev/GreenNest](https://github.com/MahialamDev/GreenNest)
 
 ---
 
